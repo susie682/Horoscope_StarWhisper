@@ -1,0 +1,73 @@
+/* ✅ 修改后的 src/components/MBTITestSection.module.css */
+
+.mbtiWrapper {
+  /*background: linear-gradient(180deg, #2D184F 0%, #180D29 100%);*/
+  padding: 60px 40px;
+  border-radius: 12px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  text-align: center;
+  margin: 0 auto;
+}
+
+.headerBox {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.title {
+  font-size: 36px;
+  font-family: "Gabarito", sans-serif;
+  font-weight: 600;
+  color: #FFD700;
+}
+
+.subtitle {
+  font-size: 18px;
+  color: #ccc;
+  max-width: 720px;
+  font-family: "Noto Sans", sans-serif;
+  margin: 0 auto;
+}
+
+.imageBox {
+  position: relative;         /* ✅ 用于定位按钮 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 800px;
+  width: 100%;
+}
+
+.mbtiImage {
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+  border-radius: 12px;
+  object-fit: contain;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.learnMoreBtn {
+  position: absolute;        /* ✅ 定位在图片右下角 */
+  bottom: 16px;
+  right: 24px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid #FFD700;
+  background-color: #FFD700;
+  color: #2D184F;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: "Noto Sans", sans-serif;
+  transition: background-color 0.3s;
+}
+
+.learnMoreBtn:hover {
+  background-color: rgba(255, 215, 0, 0.1);
+}

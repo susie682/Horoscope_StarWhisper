@@ -1,0 +1,42 @@
+name: Run Backend Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        service: [
+          'AuthenticationService',
+          'ForumService',
+          'MBTIService',
+          'OpenAIService',
+          'HoroscopeService',
+          'ZhouyiService'
+        ]
+
+    steps:
+    - uses: actions/checkout@v2
+    
+    - name: Set up Node.js
+      uses: actions/setup-node@v2
+      with:
+        node-version: '16'
+        
+    - name: Install dependencies for ${{ matrix.service }}
+      working-directory: ./${{ matrix.service }}
+      run: npm install
+      
+    - name: Run tests for ${{ matrix.service }}
+      working-directory: ./${{ matrix.service }}
+      env:
+        MONGODB_URI: ${{ secrets.MONGODB_URI }}
+        MONGODB_DB_NAME: ${{ secrets.MONGODB_DB_NAME }}
+        JWT_SECRET: ${{ secrets.JWT_SECRET }}
+      run: npm test -- --testTimeout=10000 --detectOpenHandles

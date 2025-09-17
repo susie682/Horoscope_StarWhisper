@@ -1,0 +1,183 @@
+.bazi-analysis-card {
+      /* Inherits base card styles */
+      padding: 1.5rem; /* Adjust padding if needed */
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem; /* Space between sections */
+    }
+
+    .bazi-analysis-title {
+      color: #FFD700; /* White title as per image */
+      font-size: 1.25rem; /* Adjust size */
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 0.5rem; /* Space below title */
+    }
+
+    /* Lucky Info Section */
+    .lucky-info-container {
+      display: grid;
+      grid-template-columns: 0.8fr 1fr 1fr;
+      gap: 0.5rem;
+      background-color: rgba(255, 255, 255, 0.08); /* Slightly lighter background for this section */
+      padding: 1rem;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .lucky-item-Bazi .lucky-label {
+      font-size: 0.8rem;
+      color: #FFD700;
+      display: block; /* Ensure label is on its own line */
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border-radius: 15px;
+      padding:0.25rem
+    }
+    .lucky-item-Bazi:hover {
+      transform: translateY(-8px) scale(1.05);
+      background: rgba(255, 255, 255, 0.07);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      border-radius: 15px;
+    }
+  
+
+    .lucky-color-dot {
+      width: 1.25rem; /* Slightly larger dots */
+      height: 1.25rem;
+      border-radius: 50%;
+      box-shadow: 3px 3px 10px rgba(31, 1, 83, 0.706);
+    }
+
+    .lucky-direction {
+      display: inline-grid;
+      justify-content: center;
+      align-items: center;
+      height: 45px; /* Match height for alignment */
+    }
+
+    .lucky-number-box {
+      border: 1.5px solid #ffffff; /* Gold border */
+      color: #FFD700; /* Gold text */
+      background-color: rgba(255, 215, 0, 0.1); /* Slight gold tint background */
+      padding: 0.3rem 0.3rem; /* Adjust padding */
+      border-radius: 6px; /* More rounded corners */
+      font-weight: bold;
+      font-size: 0.9rem;
+      min-width: 0.8rem;
+      text-align: center;
+      justify-content: center;
+      line-height: 1; /* Ensure text is centered vertically */
+    }
+
+    /* Suitable Industries Section */
+    .suitable-industries-container {
+      background-color: rgba(255, 255, 255, 0.08); /* Match lucky info background */
+      padding: 1rem;
+      border-radius: 8px;
+    }
+    .partner-elements-container {
+      background-color: rgba(255, 255, 255, 0.08); /* Match lucky info background */
+      padding: 1rem;
+      border-radius: 8px;
+    }
+
+    .suitable-industries-title {
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+
+    .suitable-industries-text {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.5;
+    }
+
+    /* Tabs Section */
+    .tabs-container-analysis {
+      display: flex;
+      background-color: #8A6F5E; /* Brownish background */
+      border-radius: 20px; /* Pill shape container */
+      padding: 4px; /* Padding inside the container */
+      overflow: hidden;
+    }
+
+    .tab-button-analysis {
+      flex: 1;
+      padding: 0.6rem 0.5rem; /* Adjust padding */
+      border: none;
+      background-color: transparent;
+      color: #E0C9A6; /* Light brownish text for inactive tabs */
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-radius: 16px; /* Rounded corners for individual tabs */
+      margin: 0 2px; /* Small gap between tabs */
+      text-align: center;
+    }
+
+    .tab-button-analysis.active {
+      background-color: #FCE5A8; /* Lighter gold background for active tab */
+      color: #6A4D3C; /* Darker brown text for active tab */
+      font-weight: bold;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow for active tab */
+    }
+
+    .tab-button-analysis:not(.active):hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    /* Content Section */
+    .tab-content-analysis {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.875rem; /* Match text size in image */
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    .zhouyicard.bazi-analysis-card .lucky-color-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      margin-top:8px;
+    }
+    
+    .zhouyicard.bazi-analysis-card .lucky-direction-text {
+      display: inline-block;
+      color: #ffffffe7;
+      font-size: 13px;
+      line-height: 1.3;
+    }
+    
+    .zhouyicard.bazi-analysis-card .lucky-number-box {
+      width: 24px;
+      height: 24px;
+      background-color: rgba(255, 255, 255, 0.2);
+      color: #ffffffe7;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      margin-top: 8px;
+    }
+    .zhouyicard.bazi-analysis-card .partner-elements-title,
+.zhouyicard.bazi-analysis-card .suitable-industries-title {
+  margin-bottom: 0.25rem;
+  color: #FFD700;
+  margin-top:0.25rem;
+}
+
+.zhouyicard.bazi-analysis-card .partner-elements-text,
+.zhouyicard.bazi-analysis-card .suitable-industries-text {
+  color: #fff;
+  font-size: 0.9rem;
+}
+.analysis-section-text{
+  font-size: 14px;
+}

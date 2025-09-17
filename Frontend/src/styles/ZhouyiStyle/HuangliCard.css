@@ -1,0 +1,144 @@
+.acb-title {
+    color: #FFD700; /* White title as per image */
+      font-size: 1.25rem; /* Adjust size */
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 1.15rem;
+      margin-top: 0.85rem;
+  }
+  
+  .acb-dateGrid {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    
+    border-top: 1px solid #ffea00;
+  }
+  
+  .acb-solarBlock,
+  .acb-lunarBlock {
+    margin-top: 0.5rem;
+    flex: 1;
+    text-align: center;
+  }
+  
+  .acb-solarMonth,
+  .acb-lunarMonth {
+    font-size: 0.875rem;
+    color: #ffea00;
+  }
+  
+  .acb-solarDay,
+  .acb-lunarDay {
+    font-size: 2.5rem;
+    color: #ffffff;
+    line-height: 1;
+  }
+  
+  .acb-solarYear,
+  .acb-lunarYear {
+    font-size: 0.875rem;
+    color: #ffea00;
+  }
+  
+  .acb-flexSection {
+    display: flex;
+    border-top: 1px solid #ffea00;
+
+  }
+  .acb-flexSection .acb-section {
+    flex: 0 0 auto;   /* 不拉伸也不收缩，宽度由内容决定 */
+    width: 200px;      /* 明确声明宽度自适应 */
+    /* 视需要加上左右内边距或外边距 */
+    margin-right: 1rem;
+  }
+  
+  /* 去掉最后一栏多余的右外边距 */
+  .acb-flexSection .acb-section:last-child {
+    margin-right: 0;
+  }
+  
+  .acb-section {
+    flex: 1;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+    padding: 0.75rem;
+  }
+  
+  .acb-section h2 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 400; /* Make the font thinner */
+    color: #ffea00;
+  }
+  
+  .acb-section p {
+    margin: 0.25rem 0 0;
+    color: #ffffff;
+    font-size: 0.8rem;
+  }
+  .max-width {
+    max-width: 210px;
+  } 
+  
+  .acb-grid {
+    display: flex;
+    border-top: 1px solid #ffea00;
+  }
+  
+  .acb-gridItem {
+    flex: 1;
+    padding: 0.75rem;
+    border-right: 1px solid #ffea00;
+  }
+  
+  .acb-gridItem:last-child {
+    border-right: none;
+  }
+  
+  .acb-section-left{
+    border-right: 1px solid #ffea00;
+  }
+  .acb-gridItem h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: #ffea00;
+  }
+  
+  .acb-gridItem p {
+    margin: 0.25rem 0 0;
+    color: #ffffff;
+  }
+  
+  .acb-tip {
+    border-top: 1px solid #ffea00;
+  }
+  
+  .acb-clashRow {
+    display: flex;
+    align-items: center;
+    margin-top: 0.5rem;
+  }
+  
+  .acb-clashIcon {
+    font-size: 1.5rem;
+    margin-right: 0.5rem;
+  }
+  .acb-festivals {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .acb-festival {
+    color: #ffea00;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.875rem;
+  }
+  .acb-termToday h2 {
+    color: #ff6b6b;
+  }
+  .acb-termNext h2 {
+    color: #fff;
+  }
+  

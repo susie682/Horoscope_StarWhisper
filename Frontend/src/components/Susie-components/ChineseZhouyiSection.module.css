@@ -1,0 +1,56 @@
+/* src/components/ChineseZhouyiSection.module.css */
+.zhouyiSection {
+    align-items: flex-start;  /* 保证上下对齐 */
+    color: white;
+    padding: 60px 100px;
+    margin-top: 40px;
+  }
+  
+  .container {
+    display: flex;
+    flex-direction: row;
+    gap: 40px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  
+  .textSection {
+    flex: 1;
+    min-width: 300px;
+    max-width: 600px;
+  }
+  
+  .textSection h2 {
+    font-size: 2rem;
+    color: #FFD700;
+    margin-bottom: 40px;
+    margin-top: 0;         /* ✅ 保证靠顶 */
+    justify-content: flex-start;  /* ✅ 靠上对齐 */
+  }
+  
+  .textSection p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #f3f4f6;
+  }
+  
+  .chartSection {
+    flex: 1;
+    min-width: 300px;
+    max-width: 600px;
+  }
+  
+  .moreButton {
+    padding: 10px 24px;
+    border-radius: 999px;
+    border: 1px solid #FFD700;
+    color: #FFD700;
+    font-size: 16px;
+    font-family: 'Noto Sans', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: center;
+    width: fit-content;
+    transition: background-color 0.2s;
+  }

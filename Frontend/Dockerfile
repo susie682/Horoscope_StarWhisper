@@ -1,0 +1,15 @@
+# build 阶段
+FROM node:18 AS build
+
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . .
+RUN npm run build
+
+# serve 阶段
+FROM nginx:alpine
+COPY --from=build /app/dist /usr/share/nginx/html 
+# 或 /app/build 如果你用的是 CRA
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]

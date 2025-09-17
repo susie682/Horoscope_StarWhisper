@@ -1,0 +1,31 @@
+.bazi-table-card {
+      padding: 0; /* Remove default padding if table handles it */
+      overflow: hidden; /* Ensure rounded corners apply to table */
+    }
+
+    .bazi-table-card table {
+      border-collapse: collapse; /* Remove gaps between cells */
+      width: 100%;
+    }
+
+    .bazi-table-header th {
+      padding: 0.75rem 1rem;
+      text-align: center;
+      font-weight: bold;
+      color: #ffffff;
+      border-bottom: 1px solid #FFD700; /* Gold bottom border for header */
+      background-color: #41305A; /* Slightly darker header */
+      height:1.5rem;
+    }
+
+    .bazi-table-row td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid rgba(255, 217, 0, 0.434); /* Fainter gold line between rows */
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .bazi-table-row:last-child td {
+      border-bottom: none; /* No border for the last row */
+    }
+
+    /* Alternating row colors are handled by inline classes bg-light-purple/bg-dark-purple */

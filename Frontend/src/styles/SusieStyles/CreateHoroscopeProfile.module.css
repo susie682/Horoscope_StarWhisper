@@ -1,0 +1,180 @@
+/* CreateHoroscopeProfile.module.css */
+.wrapper {
+  background-color: #2C1A47;
+  color: white;
+  min-height: 100vh;
+  padding: 64px;
+  font-family: 'Noto Sans', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h1 {
+  font-size: 48px;
+  font-family: 'Gabarito', sans-serif;
+  margin-bottom: 8px;
+}
+
+.susie-p {
+  font-size: 18px;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 480px;
+  width: 100%;
+}
+
+.input {
+  background: #110A1C;
+  border: 1px solid #6B5E7E;
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: #C197EC;
+  font-size: 16px;
+  width: 100%;
+}
+
+button {
+  background: #42286A;
+  color: #D4D1DA;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 100px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.autocompleteContainer {
+  position: relative;
+}
+
+.suggestionList {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: #1f1233;
+  border: 1px solid #6B5E7E;
+  border-radius: 8px;
+  max-height: 160px;
+  overflow-y: auto;
+  z-index: 999;
+  padding: 0;
+  margin: 4px 0 0;
+  list-style: none;
+}
+
+.suggestionList li {
+  padding: 10px 12px;
+  cursor: pointer;
+  color: #C197EC;
+}
+
+.suggestionList li:hover {
+  background-color: #341c5b;
+}
+
+.warning {
+  color: #FFA500;
+  font-size: 12px;
+  margin-top: 4px;
+  padding-left: 4px;
+}
+
+.selectWrapper :global(.react-select__control) {
+  background-color: #110A1C;
+  border-color: #6B5E7E;
+  border-radius: 12px;
+  color: #C197EC;
+}
+
+.selectWrapper :global(.react-select__single-value) {
+  color: #C197EC;
+}
+
+.selectWrapper :global(.react-select__menu) {
+  background-color: #1f1233;
+  color: #C197EC;
+}
+.warning {
+  color: orange;
+  font-size: 14px;
+  margin-top: 4px;
+  margin-bottom: -8px;
+}
+
+.profileMenu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.userName {
+  color: white;
+  font-weight: 500;
+}
+
+.dropdownContent {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: #2C1A47;
+  border: 1px solid #6B5E7E;
+  border-radius: 8px;
+  padding: 8px 0;
+  display: none;
+}
+
+.profileMenu:hover .dropdownContent {
+  display: block;
+}
+
+.hint {
+  font-size: 12px;
+  color: #aaa;
+  margin-top: -8px;
+  margin-bottom: -8px;
+  padding-left: 12px;
+  text-align: left;
+}
+
+:global(.react-datepicker-popper) {
+  z-index: 2000 !important; /* 确保高于 header */
+  margin-top: 30px !important; /* ⬇️ 向下偏移距离 */
+}
+
+.alert {
+  display: flex;
+  align-items: center;
+  background-color: #ddffdd;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.alertIcon {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  fill: #155724;
+}
+
+.alertText {
+  font-weight: 500;
+}

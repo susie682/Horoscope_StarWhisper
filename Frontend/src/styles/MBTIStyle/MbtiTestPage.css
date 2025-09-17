@@ -1,0 +1,492 @@
+:root {
+  --primary-color:   #6b46c1;
+  --secondary-color: #4a5568;
+  --background-color:#1a202c;
+  --text-color:      #e2e8f0;
+  --accent-color:    #ffd700;
+}
+html { font-size: 18px; }
+
+body {
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3 {
+  letter-spacing: 0.5px;
+}
+
+h1 {
+  font-size: 2.75rem;
+  font-weight: 700;
+  color: var(--accent-color);
+}
+
+/* 通用卡片基类 */
+.card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 2.5rem;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  /* 分层主阴影 */
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.3),
+    0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* 渐变边框伪元素 */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  padding: 2px; /* 边框厚度 */
+  border-radius: 20px;
+  background: 
+    linear-gradient(135deg, var(--primary-color), var(--accent-color))
+    padding-box, /* 渐变边框 */
+    rgba(255,255,255,0.03) border-box; /* 里层背景 */
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+          mask-composite: exclude;
+  pointer-events: none;
+}
+
+
+
+.card {
+  position: relative;
+  z-index: 1;
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 20px;
+  padding: 2.5rem;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+  /* 去掉旧阴影 */
+  border-radius: 12px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2) !important;;
+}
+/* 内凹高光 */
+.card::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 40%;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.1), transparent);
+  pointer-events: none;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  /* 扩大光晕范围 */
+  top: -12px;
+  left: -12px;
+  right: -12px;
+  bottom: -12px;
+  border-radius: 24px; /* 比 .card 圆角更大 */
+  /* 圆锥渐变，紫→金→紫 环绕 */
+  background: conic-gradient(
+    from 45deg at 50% 50%,
+    rgba(107,70,193,0.6),
+    rgba(255,215,0,0.6),
+    rgba(107,70,193,0.6)
+  );
+  filter: blur(32px); /* 加大模糊程度 */
+  z-index: -1;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+
+
+/* 主容器 */
+.mbti-test-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.5rem;
+}
+/* ——— 页面头部 Banner ——— */
+.page-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: 5rem ;
+  padding: 30px 40px;
+  z-index: 10; /* 确保在背景粒子之上 */
+}
+
+.page-header__img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 1rem;
+  box-shadow:
+    0 0 20px rgba(255, 215, 0, 0.6),
+    0 0 8px rgba(107, 70, 193, 0.4);
+}
+
+.page-header__title {
+  font-size: 2.75rem;           /* 与你 h1 保持一致 */
+  font-weight: 700;
+  color: var(--accent-color);  /* 黄金色 */
+  margin: 0.5rem 0 0.25rem;
+}
+
+.page-header__subtitle {
+  font-size: 1rem;
+  color: var(--text-color);
+  max-width: 600px;
+  line-height: 1.5;
+}
+
+
+/* 顶部两栏卡片 */
+.hero-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 0.01rem;
+}
+.hero-card h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.hero-card .subtitle {
+  color: var(--text-color);
+  margin-bottom: 0.5rem;
+}
+.hero-image img {
+  width: 100%;
+  border-radius: 8px;
+}
+.official-tag {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  background: var(--accent-color);
+  padding: 0.25rem 0.6rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  color: #1a202c;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.stat-card {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+}
+.stat-card h3 {
+  font-size: 1.25rem;
+  color: var(--accent-color);
+  margin-bottom: 0.25rem;
+}
+.stat-card span {
+  color: var(--text-color);
+  font-size: 0.9rem;
+}
+
+/* 鼓励框 */
+.encouragement-card {
+  text-align: center;
+  color: var(--accent-color);
+  background-color: rgba(44, 26, 71, 0.9) !important;
+  /* 保留一点玻璃感（可选） */
+  backdrop-filter: blur(4px);
+  position: relative; /* 确保伪元素定位在这里面 */
+  overflow: visible;  /* 让光晕不被裁剪 */
+  /* 内边距调小到 0.75rem 上下，1rem 左右 */
+  padding: 1rem 1.5rem !important;
+  margin-top: 0.25rem !important;
+  margin-bottom: 1.5rem !important;
+  
+  max-width: 1200px;
+
+  /* 圆角和轻微阴影 */
+  border-radius: 12px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2) !important;
+
+}
+.encouragement-card h3 {
+  position: relative;  /* 供 ::before 绝对定位参考 */
+  display: inline-block; /* 宽度自适应文字 */
+  padding: 0.25rem 8rem;  /* 给背景留一点左右空间 */
+  color: var(--accent-color);
+  z-index: 1;            /* 文字要盖在光晕之上 */
+  margin: 0 0 0.5rem;
+}
+
+.encouragement-card h3::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1.2em;         /* 条的高度：1.2 倍行高 */
+  background: rgba(255, 215, 0, 0.4); /* 半透明金黄底 */
+  filter: blur(12px);    /* 模糊程度 */
+  transform: translateY(-50%);
+  z-index: -1;           /* 放到文字后面 */
+  border-radius: 0.6em;  /* 圆润一点 */
+  
+}
+
+.encouragement-card p {
+  margin: 0.5rem 0 !important;
+  color: var(--text-color);
+}
+
+/* 问题卡片 */
+.question-card .progress-bar {
+  background: rgba(255, 255, 255, 0.1);
+  height: 6px;
+  border-radius: 4px;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+.question-card .progress {
+  background: var(--accent-color);
+  height: 100%;
+  transition: width 0.3s ease;
+}
+.question-card h3 {
+  margin-bottom: 0.5rem;
+}
+.question-text {
+  margin-bottom: 1.5rem;
+  color: var(--text-color);
+}
+.options-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.options-list button {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.options-list button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.options-list .radio {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--accent-color);
+  border-radius: 50%;
+  margin-right: 0.75rem;
+}
+
+/* Archetype 四宫格 */
+/* —— 保持 4 列并排 —— */
+.archetype-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);  /* 固定 4 列 */
+  gap: 1rem;                              /* 卡片间隙 */
+  max-width: 1000px;                      /* 根据容器宽度可调 */
+  margin: 0 auto;                         /* 居中 */
+}
+
+/* ================================================
+   Mysterious Neon-Glow Border for Archetype Cards
+   ================================================ */
+
+/* 1. 保持卡片基本样式 */
+/* 1. Card 背景改为半透明玻璃感 */
+.archetype-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.04); /* 轻微白色蒙层 */
+  backdrop-filter: blur(8px);            /* 背景模糊 */
+  border-radius: 16px;                   /* 圆角 */
+  padding: 2rem 1.5rem;
+  text-align: center;
+  color: #fff;
+  box-shadow: none;                      /* 去掉之前的阴影 */
+  transition: transform .2s ease;
+}
+
+/* 2. 悬浮时微拱起 */
+.archetype-card:hover {
+  transform: translateY(-4px);
+}
+
+/* 3. icon 保留金色圆形发光 */
+.archetype-card .icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* 1. 纯正金黄，和 --accent-color 一致 */
+  background: rgba(240, 212, 52, 0.911);
+  /* 2. 内部图标用深色和背景对比 */
+  color: var(--background-color);
+
+  border-radius: 50%;
+
+  /* 3. 精细光晕：只有一层，半径小一点 */
+  box-shadow:
+    0 0 12px rgba(226, 225, 216, 0.5);
+
+  /* 4. 去掉边框，或者用极细的半透明边框 */
+  border: 2px solid rgba(235, 233, 222, 0.8);
+
+  font-size: 1.5rem;
+}
+
+ 
+
+/* 4. 标题和文字颜色 */
+.archetype-card h3 {
+  margin: 0.5rem 0;
+  font-size: 1.25rem;
+  color: var(--accent-color);
+}
+
+.archetype-card p {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--text-color);
+}
+
+
+
+
+/* Benefits 两栏 */
+.benefits-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.benefits-section .card {
+  padding: 2rem;
+}
+.benefits-section h3 {
+  color: var(--accent-color);
+  margin-bottom: 1rem;
+}
+.benefits-section ul {
+  list-style: disc inside;
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+/* 底部三小图标 */
+/* —— 整体玻璃卡片效果 —— */
+.security-icons {
+  display: flex;
+  justify-content: space-around;      /* 平均分布 */
+  align-items: center;
+  gap: 2rem;                          /* 图标间距 */
+
+  /* 半透明玻璃感背景 */
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+
+  padding: 1.5rem 2rem;
+  margin: 2rem auto;                  /* 上下留白并居中 */
+  max-width: 800px;                   /* 根据页面宽度调整 */
+  color: var(--text-color);           /* 里面文字默认色 */
+  position: relative;                 /* 保持层级 */
+  z-index: 10;                        /* 确保在粒子背景之上 */
+}
+
+/* —— 单个图标+文字样式 —— */
+.security-icons .icon-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+}
+
+
+
+/* 让 Emoji 图标或 SVG 图标用突出色 */
+.security-icons .icon-item {
+  color: var(--accent-color);
+}
+
+
+/* Result Reflect */
+.result-reflect {
+  text-align: center;
+  font-style: italic;
+  color: var(--text-color);
+}
+/* 把选项文字调到大约 18px → 20px */
+.options-list button {
+  font-size: 1.15rem; 
+}
+
+/* 如果还想同时放大问题正文 */
+.question-text {
+  font-size: 1.375rem; /* 约 24px */
+}
+/* —— 把粒子背景固定在最底层 —— */
+/* 默认 react-tsparticles 会渲染一个 id="tsparticles" 的 <canvas> */
+#tsparticles {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 0 !important;           /* 背景层级最低 */
+  pointer-events: none;            /* 不拦截任何点击 */
+}
+
+/* 如果你给粒子背景外层加了其他类名，也一并写一下 */
+.particles-container {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* —— 把你的 App 内容提到最上层 —— */
+.App,
+.mbti-test-page {
+  position: relative;              /* 保持文档流 */
+  z-index: 10;                     /* 高于背景 */
+}
+
+/* —— 确保没有被 overflow 裁剪 —— */
+.App {
+  height: auto !important;
+  overflow: visible !important;
+}

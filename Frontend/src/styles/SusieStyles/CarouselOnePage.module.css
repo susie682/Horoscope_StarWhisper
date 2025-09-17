@@ -1,0 +1,54 @@
+/* src/pages/CarouselOnePage.module.css */
+.articleContainer {
+    padding: 40px;
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: #1e1b3a;
+    color: white;
+    font-family: 'Georgia', serif;
+    line-height: 1.8;
+  }
+  
+  h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #FFD700;
+  }
+  
+  h2 {
+    margin-top: 30px;
+    font-size: 24px;
+    color: #f0c420;
+  }
+  
+  .pageWrapper {
+    min-height: 100vh;
+    padding-top: 80px;
+    display: flex;
+    justify-content: center;
+    width: 100vw;       /* 宽度铺满整个视口 */
+    overflow-x: hidden; /* 防止横向滚动 */
+  }
+  
+  .articleContainer {
+    max-width: 800px;
+    padding: 2rem 3rem;     /* 上下 2rem，左右 3rem 内边距 */
+    color: #fff;
+    line-height: 1.8;
+    font-size: 1.1rem;
+  }
+  
+  .title {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #FFD700;
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+  
+  .articleImage {
+    width: 100%;
+    margin: 0 auto 2rem auto;
+    display: block;
+    border-radius: 12px;
+  }

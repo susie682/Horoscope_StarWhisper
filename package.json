@@ -1,0 +1,28 @@
+{
+    "scripts": {
+        "dev": "concurrently \"npm run server\" \"npm run client\"",
+        "server": "concurrently \"cd authenticationservice && npm run dev\" \"cd mbtiservice && npm run dev\" \"cd horoscopeservice && npm run dev\" \"cd forumservice && npm run dev\" \"cd weatherservice && npm run dev\" \"cd openaiservice && node app.js\" \"cd zhouyiservice && npm run dev\"",
+        "client": "cd frontend && npm run dev",
+        "test": "jest --runInBand --detectOpenHandles"
+    },
+    "dependencies": {
+        "cors": "^2.8.5",
+        "express": "^5.1.0",
+        "framer-motion": "^12.11.0",
+        "lunar-javascript": "^1.7.3",
+        "mongoose": "^8.13.2",
+        "react": "^18.2.0",
+        "react-dom": "^18.2.0",
+        "react-toastify": "^9.1.3",
+        "react-tsparticles": "^2.12.2",
+        "tsparticles": "^3.8.1",
+        "tsparticles-slim": "^2.12.0"
+    },
+    "devDependencies": {
+        "concurrently": "^9.2.0",
+        "dotenv": "^16.5.0",
+        "jest": "^29.7.0",
+        "mongodb-memory-server": "^10.1.4",
+        "supertest": "^7.1.1"
+    }
+}

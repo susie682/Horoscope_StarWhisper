@@ -1,0 +1,71 @@
+.solar-terms-card {
+      padding: 0rem; /* Remove default card padding */
+      position: relative;
+      border-radius: 12px; /* Ensure rounded corners */
+      overflow: hidden; /* Ensure images don't overflow rounded corners */
+      
+    }
+
+    .solar-terms-title {
+      position: absolute;
+      width:250px;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      /* background-color: rgba(82, 61, 111, 0.7); Semi-transparent background for title */
+      padding: 0.25rem 1rem;
+      border-radius: 6px;
+      z-index: 2;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .solar-terms-card .flex {
+      height: 100%; /* Adjust height to better show the images */
+    }
+
+    .term-section {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: flex-end;         /* 保持遮罩贴底 */
+      justify-content: center;
+      text-align: center;
+      color: white;
+      background-size: cover;
+      background-position: bottom;
+      overflow: hidden;              /* 避免伪元素溢出 */
+      padding-bottom: 8px;         /* 原有底部内边距 */
+      padding-top: 50px; 
+    }
+    
+    /* 在背景图层上再叠一层半透明黑色，整体变暗 */
+    .term-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 0;
+    }
+    
+    .term-section .term-overlay {
+      position: relative;            /* 提到最顶层 */
+      z-index: 1;
+      /* background-color: rgba(0, 0, 0, 0.6); */
+      padding: 0.75rem;
+      border-radius: 4px;
+      width: 80%;                    /* 保留宽度限制 */
+      height:100%
+    }
+
+    .left-rounded-corner {
+      border-top-left-radius: 12px;
+      border-bottom-left-radius: 12px;
+    }
+
+    .beginning-autumn {
+      border-top-right-radius: 12px;
+      border-bottom-right-radius: 12px;
+    }
+
+   

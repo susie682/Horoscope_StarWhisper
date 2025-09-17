@@ -1,0 +1,30 @@
+.homeWrapper {
+    background-color: transparent;
+   /* color: white;*/
+   /* min-height: 100vh;*/
+   padding-top: 60px;
+  }
+  
+  /* 分块之间的间距 */
+  section {
+    padding: 60px 40px;
+  }
+  
+  .carouselSection {
+    text-align: center;
+    /*background-color: #1e1233;*/
+  }
+  
+  /*
+  .horoscopeSection {
+    background-color: #2c1a47;
+  }
+  
+  .fateAISection {
+    background-color: #25153f; 
+  }
+  
+  .mbtiSection {
+   background-color: #2c1a47;
+  }
+  */

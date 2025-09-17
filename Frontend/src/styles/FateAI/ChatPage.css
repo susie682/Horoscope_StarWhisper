@@ -1,0 +1,6 @@
+.chat-page {
+  display: flex;
+  height: 100vh; 
+  padding-top: 90px;
+  gap: 24px;
+}

@@ -1,0 +1,456 @@
+/*─────────────────────────────────────────────
+  全局变量 & 栅格
+─────────────────────────────────────────────*/
+:root {
+  /* 栅格间距 */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+
+  /* 主题色 */
+  --color-bg: radial-gradient(circle at top left, rgba(63,43,111,0.8), rgba(26,18,44,0.8));
+  --color-panel: rgba(40,24,70,0.6);
+  --color-primary-light: #ffdf70;
+  --color-primary-lighter: #ffe999;
+  --color-secondary: #5a4ca6;
+  --color-text: rgba(255,255,255,0.9);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.mindscapeTest {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8rem 5rem 5rem; 
+  overflow: visible; /* 确保内容不会被裁剪 */
+ 
+
+  background: var(--color-bg);
+  backdrop-filter: blur(6px);
+  /* 仅作用于未用 var(--text-color) 上色的元素 */
+  color: #fafaf8;
+  font-family: 'Poppins', sans-serif;
+  
+  
+
+  /* 覆盖全局 text-color 变量，让内部文字都用白 */
+  --text-color: #ffffff;
+
+  position: relative;
+  z-index: 1;
+  box-shadow: inset 0 0 60px rgba(0,0,0,0.6);
+}
+
+/*─────────────────────────────────────────────
+  Hero 区：渐变文字 + 叠层纹理 + 动画
+─────────────────────────────────────────────*/
+.mindscapeTest h1 {
+  font-size: 3rem;
+  font-weight: 900;
+  margin-bottom: var(--space-2);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  animation: fadeUp 0.8s ease-out both, sunriseGlow 4s ease-in-out infinite;
+
+  /* 三段暖日金橙渐变 */
+  background: linear-gradient(90deg,
+    #FFD27E 0%,
+    #FFB347 50%,
+    #FF9A3A 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  /* 三层暖光光晕 */
+  text-shadow:
+    0 0 4px rgba(255, 210, 126, 0.8),
+    0 0 12px rgba(255, 179, 71, 0.6),
+    0 0 24px rgba(255, 154, 58, 0.4);
+}
+
+/* 呼吸式暖日光晕动画 */
+@keyframes sunriseGlow {
+  0%, 100% {
+    text-shadow:
+      0 0 4px rgba(255,210,126,0.8),
+      0 0 12px rgba(255,179,71,0.6),
+      0 0 24px rgba(255,154,58,0.4);
+  }
+  50% {
+    text-shadow:
+      0 0 8px rgba(255,210,126,1),
+      0 0 18px rgba(255,179,71,0.8),
+      0 0 36px rgba(255,154,58,0.6);
+  }
+}
+
+
+/* 可选：Hero 叠层 SVG */
+.mindscapeTest::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 40%;
+  background: url('/path/to/wave.svg') no-repeat center/cover;
+  opacity: 0.1;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/*─────────────────────────────────────────────
+  顶部横幅：玻璃 + 动画
+─────────────────────────────────────────────*/
+.hero {
+  display: flex;
+  background: var(--color-panel);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: var(--space-3);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 30px rgba(160,100,255,0.1);
+  animation: fadeUp 1s ease-out both;
+  position: relative;
+}
+
+.hero img {
+  width: 50%;
+  object-fit: cover;
+}
+
+.heroContent { 
+     margin-top: var(--space-1);
+    animation: fadeIn 1s ease-out both;
+  position: relative;
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.heroContent h2 {
+  font-size: 2rem;
+  color: var(--text-color);
+  margin-bottom: var(--space-2);
+}
+
+.heroButton {
+  background: linear-gradient(to right, var(--color-primary-light), var(--color-primary-lighter));
+  color: #261b3c;
+  text-decoration: none; 
+  padding: 0.6rem 1.4rem;
+  border-radius: 12px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  box-shadow: inset 0 0 8px rgba(0,0,0,0.2), 0 4px 16px rgba(255,223,112,0.4);
+  transition: transform .3s, box-shadow .3s;
+  width: fit-content;
+  align-self: center;
+}
+.heroButton:hover {
+  text-decoration: none; 
+  transform: scale(1.05);
+  box-shadow: inset 0 0 12px rgba(0,0,0,0.3), 0 6px 20px rgba(255,223,112,0.6);
+}
+
+/*─────────────────────────────────────────────
+  过滤分栏：粘性 + 玻璃 + 指示器
+─────────────────────────────────────────────*/
+.filterTabs {
+  position: sticky;
+  top: var(--space-2);
+  background: var(--color-panel);
+  backdrop-filter: blur(10px);
+  padding: var(--space-1) var(--space-2);
+  border-radius: 999px;
+  display: flex;
+  gap: var(--space-2);
+  justify-content: center;
+  margin: var(--space-3) 0;
+  z-index: 10;
+  animation: fadeUp 1.1s ease-out both;
+}
+
+.filterBtn {
+  background-color: #51409a;
+  color: var(--text-color);
+  padding: 0.5rem 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 999px;
+  transition: box-shadow .25s, transform .25s;
+  box-shadow: 0 0 6px rgba(0,0,0,0.08);
+}
+.filterBtn:hover {
+  box-shadow: 0 0 10px rgba(255,255,255,0.15);
+  transform: translateY(-2px);
+}
+
+.activeFilterBtn {
+  background-color: var(--color-secondary);
+  color: var(--color-primary-light);
+  font-weight: 600;
+  box-shadow: 0 0 12px rgba(255,215,0,0.25);
+  transform: scale(1.03);
+  position: relative;
+}
+.activeFilterBtn::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 60%;
+  height: 3px;
+  background: linear-gradient(to right, var(--color-primary-light), var(--color-secondary));
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+/*─────────────────────────────────────────────
+  卡片网格 & 卡片样式
+─────────────────────────────────────────────*/
+.testGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-3);
+}
+
+.testCard {
+  background: linear-gradient(145deg, #3a2567, #1f1333);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform .3s, box-shadow .3s;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2), 0 8px 24px rgba(0,0,0,0.4);
+  border: 1px solid rgba(255,255,255,0.05);
+  position: relative;
+}
+.testCard:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.3), 0 16px 32px rgba(0,0,0,0.6);
+}
+
+.testCard img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  filter: brightness(0.85) contrast(1.1) saturate(1.1);
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  position: relative;
+}
+.testCard img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,0.4));
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
+
+.cardContent {
+  padding: var(--space-2);
+}
+
+.testType {
+  background: rgba(255,223,112,0.8);
+  color: #261a3b;
+  padding: 0.25rem 0.6rem;
+  border-radius: 16px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  display: inline-block;
+  margin-bottom: var(--space-2);
+  box-shadow: 0 0 4px rgba(255,223,112,0.3);
+}
+
+.popularity {
+  color: #ffeb99;
+  font-size: 0.85rem;
+}
+
+
+
+/* 神秘紫小星星按钮 */
+.favoriteBtn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(96,5,170,0.6);
+  backdrop-filter: blur(6px);
+  border: none;
+  border-radius: 50%;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background .3s, transform .2s;
+  color: #efc407;
+  font-size: 1.2rem;
+}
+.favoriteBtn:hover {
+  background: rgba(95,11,112,0.8);
+  transform: scale(1.15);
+}
+.favoriteBtn.favorited {
+  color: #b72589;
+  text-shadow:
+    0 0 4px rgba(161,98,234,0.8),
+    0 0 8px rgba(161,98,234,0.6),
+    0 0 12px rgba(126,13,212,0.8);
+}
+.count {
+  margin-left: 0.3rem;
+  font-size: 0.9rem;
+  color: inherit;
+}
+/* Feature Highlights Section */
+.features {
+  display: flex;
+  justify-content: space-around;
+  margin: 2rem 0;
+}
+.featureCard {
+  background: var(--purple-light);
+  padding: 1.5rem;
+  border-radius: 12px;
+  text-align: center;
+  flex: 1;
+  margin: 0 0.5rem;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  transition: transform 0.2s;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.4),  /* 金色外发光 */
+  0 10px 12px rgba(0, 0, 0, 0.3);    /* 原有深色投影 */
+}
+.featureCard:hover {
+  transform: translateY(-4px);
+}
+.featureIcon {
+  font-size: 2rem;
+  color: var(--accent-gold);
+  margin-bottom: 0.5rem;
+}
+.featureValue {
+  font-size: 1.5rem;
+  margin: 0;
+  margin-bottom: 0.25rem;
+}
+.featureLabel {
+  font-size: 0.9rem;
+  margin: 0;
+  color: rgba(240,240,245,0.9);
+}
+
+
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .features {
+    flex-direction: column;
+  }
+}
+
+
+
+/* —— 精致版 Testimonials 区 —— */
+.testimonials {
+  margin: var(--space-4) auto;
+  max-width: 1000px;
+  text-align: center;
+  animation: fadeUp 1.3s ease-out both;
+}
+
+.testimonials h3 {
+  font-size: 1.75rem;
+  color: var(--color-primary-light);
+  margin-bottom: var(--space-3);
+}
+
+/* 使用 flex 布局居中对齐 */
+.testimonialList {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.testimonialCard {
+  flex: 0 0 800px;                 /* 固定卡片宽度 */
+  padding: var(--space-3);
+  background: rgb(53 33 93 / 60%);
+  backdrop-filter: blur(6px);
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform .3s, box-shadow .3s;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.4),  /* 金色外发光 */
+  0 10px 12px rgba(0, 0, 0, 0.3);    /* 原有深色投影 */
+}
+.testimonialCard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+.testimonialCard p {
+  color: var(--text-color);
+  font-style: italic;
+  line-height: 1.5;
+  margin-bottom: var(--space-2);
+}
+.testimonialCard span {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.9rem;
+  text-align: right;
+}
+/* 新增：副标题 */
+.subtitle {
+  font-size: 1.25rem;
+  color: var(--text-color);
+  margin-bottom: var(--space-3);
+  animation: fadeUp 0.9s ease-out both;
+}
+
+/* 把原先针对 h3 的规则改成 cardTitle */
+.cardTitle {
+  max-width: 90%;
+  margin: var(--space-2) auto;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-color);
+  text-align: center;
+  text-decoration: none;      /* 防止标题自己有下划线 */
+}
+
+/* 去掉整个卡片链接下划线，继承父级文字色 */
+.testCard {
+  background: linear-gradient(145deg, #3a2567, #1f1333);
+  border-radius: 16px;
+  /* … 你原有的阴影、过渡、overflow… */
+  text-decoration: none;
+  color: inherit;
+}
+
+
+/*─────────────────────────────────────────────
+  响应式适配
+─────────────────────────────────────────────*/
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+  }
+  .hero img {
+    width: 100%;
+  }
+  .testGrid {
+    grid-template-columns: 1fr;
+  }
+  .filterTabs {
+    justify-content: center;
+  }
+}

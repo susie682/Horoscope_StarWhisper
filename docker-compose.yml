@@ -1,0 +1,126 @@
+version: '3.8'
+
+services:
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - frontend
+      - authentication
+      - forum
+      - horoscope
+      - mbti
+      - weather
+      - openai
+      - zhouyi
+
+  frontend:
+    image: docker.io/katrina813/syntaxsquad-frontend:latest
+    build:
+      context: ./Frontend
+      dockerfile: Dockerfile
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      - authentication
+      - mbti
+      - horoscope
+      - forum
+      - weather
+      - openai
+      - zhouyi
+
+  authentication:
+    build:
+      context: ./AuthenticationService
+      dockerfile: Dockerfile
+    image: katrina813/syntaxsquad-auth:latest
+    environment:
+      - PORT=3000
+      - MONGODB_URI=${MONGODB_URI}
+      - JWT_SECRET=${JWT_SECRET}
+      - MONGODB_DB_NAME=NewAuthService
+    ports:
+      - "3000:3000"
+
+  mbti:
+    image: docker.io/katrina813/syntaxsquad-mbti:latest
+    build:
+      context: ./MBTIService
+      dockerfile: Dockerfile
+    environment:
+      - PORT=3003
+      - MONGODB_URI=${MONGODB_URI}
+      - DB_NAME=Test
+    ports:
+      - "3003:3003"
+
+  horoscope:
+    image: docker.io/katrina813/syntaxsquad-horoscope:latest
+    build:
+      context: ./HoroscopeService
+      dockerfile: Dockerfile
+    environment:
+      - PORT=3005
+      - MONGODB_URI=${MONGODB_URI}
+      - JWT_SECRET=${JWT_SECRET}
+    ports:
+      - "3005:3005"
+
+  forum:
+    image: docker.io/katrina813/syntaxsquad-forum:latest
+    build:
+      context: ./ForumService
+      dockerfile: Dockerfile
+    environment:
+      - PORT=3008
+      - MONGODB_URI=${MONGODB_URI}
+      - JWT_SECRET=${JWT_SECRET}
+    ports:
+      - "3008:3008"
+
+  weather:
+    image: docker.io/katrina813/syntaxsquad-weather:latest
+    build:
+      context: ./WeatherService
+      dockerfile: Dockerfile
+    environment:
+      - PORT=3010
+      - MONGODB_URI=${MONGODB_URI}
+      - JWT_SECRET=${JWT_SECRET}
+      - OPENWEATHER_API_KEY=${OPENWEATHER_API_KEY}
+    ports:
+      - "3010:3010"
+
+  openai:
+    image: docker.io/katrina813/syntaxsquad-openai:latest
+    build:
+      context: ./OpenAIService
+      dockerfile: Dockerfile
+    environment:
+      - PORT=3001
+      - MONGODB_URI=${MONGODB_URI}
+      - JWT_SECRET=${JWT_SECRET}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    ports:
+      - "3001:3001"
+
+  zhouyi:
+    image: docker.io/katrina813/syntaxsquad-zhouyi:latest
+    build:
+      context: ./ZhouyiService
+      dockerfile: Dockerfile
+    environment:
+      - PORT=3004
+      - MONGODB_URI=${MONGODB_URI}
+      - JWT_SECRET=${JWT_SECRET}
+      - DB_NAME=Test
+    ports:
+      - "3004:3004"
+
+networks:
+  default:
+    driver: bridge

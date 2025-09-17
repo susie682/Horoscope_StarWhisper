@@ -1,0 +1,89 @@
+.carouselWrapper {
+  width: 100%;
+  height: 600px;
+  position: relative;
+  overflow: hidden;
+  background-color: #1e1240; /* 深紫背景 */
+  margin-top: 0 !important;
+}
+
+.slide {
+  width: 100%;
+  height: 100%;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.slide.active {
+  opacity: 1;
+  z-index: 1;
+}
+
+.captionBox {
+  position: absolute;
+  bottom: 40px;
+  right: 60px;
+  max-width: 40%;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 24px;
+  border-radius: 12px;
+  color: white;
+  text-align: right;
+}
+
+.captionBox h2 {
+  font-size: 1.6rem;
+  color: #FFD700;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.captionBox button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  background-color: #FFD700; /* 黄色背景 */
+  color: #1e1240;           /* 深紫字体 */
+  border: none;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.captionBox button:hover {
+  background-color: #e6c200;
+}
+
+.controls {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+  padding: 0 20px;
+  z-index: 2;
+}
+
+.controls button {
+  background: rgba(0, 0, 0, 0.4);
+  color: white;
+  border: none;
+  font-size: 2rem;
+  padding: 8px 16px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background 0.3s ease;
+}
+
+.controls button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
